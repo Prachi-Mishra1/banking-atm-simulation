@@ -29,12 +29,22 @@ public class Main {
     }
 
     private static void createAccount() {
-       System.out.print("Enter holder name: ");
-       String name = sc.nextLine().trim();
+        System.out.print("Enter holder name: ");
+        String name = sc.nextLine().trim();
         int pin = readInt("Set a 4-digit PIN: ");
         double opening = readDouble("Enter opening balance: ");
         System.out.println("1. Savings  2. Current");
         int type = readInt("Choose account type: ");
+
+        if (pin < 1000 || pin > 9999) {
+            System.out.println("PIN must be 4 digits and cannot start with 0.");
+            return;
+        }
+        double minimum = (type == 2) ? 0 : 500;
+        if (opening < minimum) {
+            System.out.println("Opening balance must be at least " + minimum);
+            return;
+        }
 
         try {
             var acc = (type == 2)
@@ -90,6 +100,10 @@ public class Main {
                     case 5 -> {
                         int oldPin = readInt("Enter current PIN: ");
                         int newPin = readInt("Enter new PIN: ");
+                        if (newPin < 1000 || newPin > 9999) {
+                            System.out.println("PIN must be 4 digits and cannot start with 0.");
+                            break;
+                        }
                         try {
                             acc.changePin(oldPin, newPin);
                             System.out.println("PIN changed successfully.");
