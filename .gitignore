@@ -1,1 +1,36 @@
+﻿# Java
 *.class
+*.jar
+*.war
+target/
+
+# Node / React
+node_modules/
+dist/
+dist-ssr/
+npm-debug.log*
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# Logs
+*.log
+logs/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+out/
+.github/
+
+frontend/src/App.backup.jsx
+frontend/src/App.before-login-screen.jsx
